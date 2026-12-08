@@ -19,10 +19,7 @@ venv/
 Thumbs.db
 
 # Project specific
+gitignore-files
 *.log
 .tmp/
 temp/
-
-# Agents
-.kiro/
-.kilo

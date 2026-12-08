@@ -5,6 +5,42 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.0] - 2026-12-07
+
+### Added
+- **10 new specialized agents** (total now 47):
+  - `chaos_engineer.md` — Chaos engineering, fault injection, resilience validation, blast radius control
+  - `compliance_specialist.md` — SOC 2, ISO 27001, HIPAA, GDPR, PCI-DSS, FedRAMP compliance controls
+  - `event_architecture_specialist.md` — Event-driven architecture, event sourcing, CQRS, saga patterns
+  - `finops_expert.md` — Cloud cost optimization, rightsizing, commitment planning, FinOps culture
+  - `graphql_specialist.md` — GraphQL schema design, federation, subscriptions, performance, security
+  - `ml_engineer.md` — ML model development, training pipelines, MLOps, model serving, feature engineering
+  - `mobile_expert.md` — iOS (Swift/SwiftUI), Android (Kotlin/Jetpack Compose), cross-platform (React Native, Flutter, MAUI)
+  - `modernization_specialist.md` — Legacy modernization, strangler fig, monolith decomposition, database migration
+  - `platform_engineer.md` — Internal developer platforms, self-service, golden paths, DORA metrics
+  - `sre_engineer.md` — SRE, observability, SLI/SLO/SLA, incident response, chaos engineering, capacity planning
+
+- **New architecture diagram** in README showing complete flow: Command → Orchestrator → Routing.md → Agent Selection (Primary + Supporting) → Domain Groups with Skills Registry → Synthesis → Final Deliverable
+
+- **Agent self-configuration protocol** (`prompt.md`) — Standardized initialization for all AI tools (Kilo, GitHub Copilot, Cursor, Claude, Windsurf, Cline, Kiro)
+
+- **Updated kilo configs** (`global-kilo.json` and `~/.config/kilo/kilo.jsonc`) with all 47 agents + prompt.md loading priority
+
+- **Expanded routing.md** with 10 new domain routing entries
+
+- **Updated orchestrator.md** registry with 10 new agents and 8 new dispatch examples
+
+### Changed
+- **README.md** completely rewritten: updated agent count (14 → 47), skills count (44 → 54), provider status, new architecture diagram, fixed all UTF-8 encoding issues
+- **Kilo configs** now load `prompt.md` first in instructions array for agent self-configuration
+- **All 10 new agents** use complete template with Input, Output Format, Execution Workflow, Ponytail Decision Ladder, Safety Guards, Guidelines
+- **Validation script** passes for all 47 agents (47 legacy, 0 new, 0 unknown)
+
+### Fixed
+- Removed `.Trim()` artifacts from all 10 new agent files (template bug)
+- Fixed all UTF-8 encoding issues in README.md (em dashes, checkmarks, etc.)
+- Skills count updated to 54 (47 agent-based + 7 utility)
+
 ## [0.2.0] - 2026-09-02
 
 ### Added

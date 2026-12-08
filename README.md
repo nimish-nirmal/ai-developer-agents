@@ -4,7 +4,7 @@
 ![CI](https://img.shields.io/github/actions/workflow/status/nimish-nirmal/ai-developer-agents/lint-agents.yml?branch=main)
 ![Python](https://img.shields.io/badge/python-3.11%2B-blue)
 
-A production-ready suite of 14 specialized AI software engineering subagents for orchestrating complex development workflows. Each agent is a self-contained, markdown-defined prompt optimized for use in AI IDEs and chat tools.
+A production-ready suite of **47 specialized AI software engineering agents** for orchestrating complex development workflows. Each agent is a self-contained, markdown-defined prompt optimized for use in AI IDEs and chat tools (GitHub Copilot, Cursor, Claude, Windsurf, Cline, Kilo, Kiro).
 
 ## What is This?
 
@@ -15,10 +15,90 @@ This repository gives you that entire team—as AI prompts you can load into too
 ## Core Features
 
 - **Orchestrator + Subagents Model**: A central Orchestrator decomposes tasks and dispatches them to specialized subagents, then synthesizes their outputs into a unified deliverable.
-- **20+ Specialized Agents**: Covering the full SDLC—architecture, implementation, testing, documentation, review, security, DevOps, performance, IoT, integration, debugging, refactoring, business communication, and a general-purpose solo engineer.
+- **47 Specialized Agents**: Covering the full SDLC—architecture, implementation, testing, documentation, review, security, DevOps, performance, IoT, integration, debugging, refactoring, ML, mobile, GraphQL, event-driven, modernization, platform, SRE, FinOps, chaos, compliance, business communication, and a general-purpose solo engineer.
 - **IDE-Agnostic Prompts**: Markdown-based agent definitions load directly into GitHub Copilot, Cursor, Claude Projects, ChatGPT, Kilo, Windsurf, and similar tools.
 - **CI Validation**: Automated linting and validation of agent definitions on every PR.
 - **Extensible**: Add custom agents by following the established schema and conventions.
+
+## Skills (55)
+
+This repository includes 55 reusable skills that map to specialist agents and utility workflows.
+
+### Agent-Based Skills (48)
+One skill per specialist agent. Each skill loads the corresponding agent definition and applies its expertise. See skills/README.md for the full list.
+
+### Utility Skills (7)
+- agent-browser - Browser automation
+- cross-review - Code review with specified model
+- Frontend-design - Production-grade UI mockups
+- init - Repo initialization
+- plan - Task breakdown & planning
+- research - Fast codebase exploration
+- skill-creator - Create/modify/benchmark skills
+
+### Using Skills
+Skills are loaded on demand. In Kilo, configure the skills path in kilo.jsonc:
+```jsonc
+"skills": { "paths": ["path/to/skills"] }
+```
+
+In GitHub Copilot, skills are referenced in .github/copilot-instructions.md.
+
+## Supported AI Providers
+
+This repository works with multiple AI coding tools:
+
+| Provider | Config Location | Status |
+|----------|----------------|--------|
+| **GitHub Copilot** | `.github/copilot-instructions.md` | ✅ Configured |
+| **Cursor** | `.cursor/rules/*.mdc` | ✅ Configured |
+| **Windsurf** | `.windsurf/rules/*.md` | ✅ Configured |
+| **Claude** | `CLAUDE.md` | ✅ Configured |
+| **Cline** | `.clinerules` | ✅ Configured |
+| **Kiro** | `.kiro/steering/*.md` | ✅ Configured |
+| **Kilo** | `~/.config/kilo/kilo.jsonc` | ✅ Configured |
+
+All providers share the same agent definitions, steering rules, and skills from this repository.
+
+## MCP (Model Context Protocol) — Not Configured in This Repo
+
+**This repository does not include MCP configuration.** Here's why:
+
+### Why It's Not Here
+This repo is an **agent framework** — it provides the prompts/agents/skills that run *inside* an AI tool (GitHub Copilot, Cursor, Windsurf, Claude, Cline, Kiro, Kilo, etc.). MCP is a **runtime capability of the host tool**, not part of the agent definitions.
+
+### How It Works
+- Agents in this repo are **tool-agnostic** — they work with or without MCP
+- MCP servers extend the **host AI tool's** capabilities (file access, GitHub, databases, web search, etc.)
+- MCP is configured at the **host tool level**, not in agent definitions
+
+### If You Want MCP
+Add MCP servers to your **tool's config** (e.g., Cursor: `.cursor/mcp.json`, Windsurf: `.windsurf/mcp_config.json`, Kilo: `~/.config/kilo/kilo.jsonc`) — not in this repository.
+
+```jsonc
+{
+  "mcp": {
+    "servers": {
+      "github": { "command": "npx", "args": ["-y", "@modelcontextprotocol/server-github"] },
+      "filesystem": { "command": "npx", "args": ["-y", "@modelcontextprotocol/server-filesystem", "/allowed/path"] }
+    }
+  }
+}
+```
+
+### Popular MCP Servers (Reference)
+
+| Server | Purpose | Package |
+|--------|---------|---------|
+| **GitHub** | Repos, issues, PRs, actions | `@modelcontextprotocol/server-github` |
+| **Filesystem** | Read/write files in allowed dirs | `@modelcontextprotocol/server-filesystem` |
+| **PostgreSQL** | Query PostgreSQL databases | `@modelcontextprotocol/server-postgres` |
+| **SQLite** | Query SQLite databases | `@modelcontextprotocol/server-sqlite` |
+| **Brave Search** | Web search | `@modelcontextprotocol/server-brave-search` |
+
+> **Note**: Use `${env:VAR_NAME}` for secrets — never hardcode tokens. Restrict filesystem servers to specific directories for security.
+
+---
 
 ## How It Works — Simple Explanation
 
@@ -40,11 +120,14 @@ Specialized AI agents produce better results than a single general-purpose AI be
 
 ## Architecture Overview
 
-The system follows a **hub-and-spoke architecture**:
+The system follows a **hub-and-spoke architecture with intelligent routing**:
 
 ```mermaid
-flowchart LR
-    O[Orchestrator]
+flowchart TD
+    User[User Command] --> Orch[Orchestrator]
+    
+    Orch -->|1. Classify & Decompose| Routing[Routing.md<br/>Domain Routing Rules]
+    Routing -->|2. Match Skills & Task| AgentSel[Agent Selection<br/>Primary + Supporting]
     
     subgraph Planning[Planning & Research]
         direction TB
@@ -54,6 +137,7 @@ flowchart LR
         A4[Requirements Engineer]
         A5[Requirements Reviewer]
         A6[Researcher]
+        A7[Spec-Driven Agentic]
     end
     
     subgraph API[API & Data]
@@ -61,34 +145,41 @@ flowchart LR
         B1[API Specialist]
         B2[API Reviewer]
         B3[Database Expert]
+        B4[GraphQL Specialist]
     end
     
     subgraph Implementation[Implementation]
         direction TB
-        C1[Code Generator]
+        C1[Code Generator / Developer Agent]
         C2[Coding Expert]
         C3[Builder]
         C4[General Engineer]
         C5[Frontend Reviewer]
         C6[Integration Reviewer]
         C7[IoT Specialist]
+        C8[Mobile Expert]
+        C9[ML Engineer]
+        C10[Modernization Specialist]
+        C11[Event Architecture Specialist]
     end
     
-    subgraph Quality[Quality]
+    subgraph Quality[Quality & Testing]
         direction TB
         D1[Code Reviewer]
         D2[Refactoring Specialist]
         D3[Debugger]
         D4[Test Writer]
         D5[Performance Analyst]
+        D6[Chaos Engineer]
     end
     
-    subgraph Security[Security]
+    subgraph Security[Security & Compliance]
         direction TB
         E1[Security Auditor]
         E2[Security Reviewer]
         E3[Security Assessor]
         E4[Cyber Security Expert]
+        E5[Compliance Specialist]
     end
     
     subgraph Cloud[Cloud & DevOps]
@@ -100,6 +191,9 @@ flowchart LR
         F5[Deployment Reviewer]
         F6[Pipeline Manager]
         F7[GitHub Expert]
+        F8[Platform Engineer]
+        F9[SRE Engineer]
+        F10[FinOps Expert]
     end
     
     subgraph Documentation[Documentation & Visualization]
@@ -110,16 +204,35 @@ flowchart LR
         G4[Mermaid Expert]
     end
     
-    O --> Planning
-    O --> API
-    O --> Implementation
-    O --> Quality
-    O --> Security
-    O --> Cloud
-    O --> Documentation
+    AgentSel --> Planning
+    AgentSel --> API
+    AgentSel --> Implementation
+    AgentSel --> Quality
+    AgentSel --> Security
+    AgentSel --> Cloud
+    AgentSel --> Documentation
+    
+    Planning -->|Skills| SkillPool[(Skills Registry<br/>54 skills)]
+    API -->|Skills| SkillPool
+    Implementation -->|Skills| SkillPool
+    Quality -->|Skills| SkillPool
+    Security -->|Skills| SkillPool
+    Cloud -->|Skills| SkillPool
+    Documentation -->|Skills| SkillPool
+    
+    Planning --> Synth[Synthesis]
+    API --> Synth
+    Implementation --> Synth
+    Quality --> Synth
+    Security --> Synth
+    Cloud --> Synth
+    Documentation --> Synth
+    
+    Synth --> Orch
+    Orch -->|Final Deliverable| User
 ```
 
-The **Orchestrator** receives high-level user tasks, decomposes them into discrete subtasks, dispatches each to the most appropriate agent, and synthesizes the results into a final deliverable. This enables complex, end-to-end workflows while maintaining specialization and quality.
+The **Orchestrator** receives high-level user tasks, classifies them, consults `routing.md` to identify the appropriate specialists and their skills, dispatches subtasks in parallel where possible, and synthesizes all results into a final deliverable. Each agent loads its specific skill from the skills registry for domain-specific workflow guidance.
 
 ## Agent Directory
 
@@ -144,6 +257,17 @@ The **Orchestrator** receives high-level user tasks, decomposes them into discre
 | `performance_analyst.md` | Analyzes performance bottlenecks and scalability | Code, architecture, API implementations | Performance baselines, bottlenecks, and load testing scenarios |
 | `security_auditor.md` | Audits security posture and compliance gaps | Architecture, code, deployment configs | Threat landscape, vulnerabilities, and prioritized remediations |
 | `test_writer.md` | Generates comprehensive test scenarios and cases | Requirements, API specs, feature details | Test cases, edge cases, negative scenarios, and automation suggestions |
+| `platform_engineer.md` | Designs IDPs, golden paths, and developer experience | Platform capabilities, pain points, team structure | Platform maturity, self-service coverage, DORA metrics |
+| `sre_engineer.md` | Designs observability, SLI/SLO, incident response, chaos | Observability stack, SLOs, incident history, topology | Reliability posture, error budgets, chaos experiments |
+| `finops_expert.md` | Cloud cost optimization, rightsizing, commitments | Spend breakdown, utilization, commitments, tagging | Cost posture, savings, rightsizing, governance recommendations |
+| `chaos_engineer.md` | Chaos experiments, fault injection, resilience validation | System architecture, failure modes, SLOs, risk tolerance | Maturity assessment, experiment coverage, findings |
+| `compliance_specialist.md` | SOC 2, ISO 27001, HIPAA, GDPR, PCI-DSS compliance | Frameworks, controls, evidence, audit history, vendors | Compliance posture, evidence readiness, vendor risk |
+| `modernization_specialist.md` | Legacy modernization, strangler fig, monolith decomposition | Current architecture, debt hotspots, constraints, team | Modernization assessment, decomposition, migration patterns |
+| `ml_engineer.md` | ML pipelines, MLOps, model serving, feature engineering | ML use case, data, pipeline, targets, compliance | ML system assessment, pipeline, serving, MLOps gaps |
+| `mobile_expert.md` | iOS, Android, cross-platform mobile development | Platforms, codebase, performance, store requirements | Mobile architecture, platform strengths, store readiness |
+| `graphql_specialist.md` | GraphQL schema, federation, subscriptions, performance | Schema, federation config, resolvers, benchmarks | GraphQL assessment, schema design, N+1, security |
+| `event_architecture_specialist.md` | Event-driven, event sourcing, CQRS, saga patterns | Domain model, events, streaming, consistency | Event design, streaming, saga workflows, consistency |
+| `spec_driven_agentic.md` | Spec-driven development for agentic systems | Requirements, agent/skill specs, protocols | Agent specs, skill contracts, test contracts, migration plans |
 
 ## Quickstart
 
@@ -268,6 +392,34 @@ Orchestrator: I'll decompose this into subtasks and dispatch them to the appropr
 
 Orchestrator: Here is the integrated final deliverable...
 ```
+
+## How Tools Load Agents & Steering
+
+This repository provides **source files** — each AI tool requires its own setup to load them. There is no auto-discovery.
+
+| Tool | Mechanism | Setup Location |
+|------|-----------|----------------|
+| **GitHub Copilot** | Reads `copilot-instructions.md` → you reference agents/steering by path | `.github/copilot-instructions.md` |
+| **Cursor** | Copies agent `.md` files → loads as `.mdc` rules | `.cursor/rules/*.mdc` |
+| **Windsurf** | Copies agent `.md` files → loads as project rules | `.windsurf/rules/*.md` |
+| **Claude Projects** | Upload/paste agent files as Project Knowledge or Instructions | Project UI |
+| **Cline** | Concatenates agent definitions into single rules file | `.clinerules` |
+| **Kilo** | Configures explicit paths in `kilo.jsonc` — loads all at startup | `~/.config/kilo/kilo.jsonc` |
+| **Kiro** | Creates steering file that imports agent definitions | `.kiro/steering/*.md` |
+
+### Key Files by Tool
+
+| File | Copilot | Cursor | Windsurf | Claude | Cline | Kilo | Kiro |
+|------|---------|--------|----------|--------|-------|------|------|
+| `agents/orchestrator.md` | ✅ ref in instructions | ✅ copy to rules | ✅ copy to rules | ✅ upload | ✅ concat | ✅ in config | ✅ ref in steering |
+| `steering/*.md` | ✅ ref in instructions | ✅ copy to rules | ✅ copy to rules | ✅ upload | ✅ concat | ✅ in config | ✅ ref in steering |
+| `routing.md` | ✅ ref in instructions | ✅ copy to rules | ✅ copy to rules | ✅ upload | ✅ concat | ✅ in config | ✅ ref in steering |
+| `skills/*/SKILL.md` | ⚠️ manual | ⚠️ manual | ⚠️ manual | ⚠️ manual | ⚠️ manual | ✅ auto-load | ⚠️ manual |
+| `prompt.md` | ✅ ref in instructions | ✅ copy to rules | ✅ copy to rules | ✅ upload | ✅ concat | ✅ first in config | ✅ ref in steering |
+
+> **Note**: Skills are auto-loaded only in Kilo (via `skills.paths` config). Other tools require manual skill invocation.
+
+---
 
 ## Example End-to-End Workflows
 
@@ -542,7 +694,7 @@ This workflow demonstrates how to use multiple AI coding tools (GitHub Copilot, 
    Keep your project in one repository. Use agents to analyze, not to fragment your codebase.
 
 4. **Chain Agents Logically**
-   - Design → Implement → Test → Review → Secure → Deploy
+   - Design — Implement — Test — Review — Secure — Deploy
    - Each step feeds context to the next
 
 5. **Don't Over-Orchestrate**
@@ -583,7 +735,6 @@ See the `examples/` directory for copy-paste workflow examples:
 - `examples/multi-cloud-review.md` — AWS and GCP architecture review
 - `examples/diagram-review.md` — architecture diagram and Mermaid review
 - `examples/git-workflow-review.md` — Git branching and CI/CD pipeline review
-
 
 ## Validation
 

@@ -1,0 +1,341 @@
+{
+  "$schema": "https://app.kilo.ai/config.json",
+
+  "auto_collapse_reasoning": false,
+  "terminal_command_display": "expanded",
+
+  "permission": {
+    "read": { "*": "allow", "*.env": "ask", "*.env.*": "ask", "*.env.example": "allow" },
+    "edit": "ask",
+    "glob": { "*": "allow" },
+    "grep": { "*": "allow" },
+    "list": "allow",
+    "bash": { "*": "ask", "cat *": "allow", "head *": "allow", "tail *": "allow", "less *": "allow", "ls *": "allow", "tree *": "allow", "pwd *": "allow", "echo *": "allow", "wc *": "allow", "which *": "allow", "type *": "allow", "file *": "allow", "diff *": "allow", "du *": "allow", "df *": "allow", "date *": "allow", "uname *": "allow", "whoami *": "allow", "printenv *": "allow", "grep *": "allow", "rg *": "allow", "ag *": "allow", "uniq *": "allow", "cut *": "allow", "tr *": "allow", "jq *": "allow", "*>*": "ask" },
+    "external_directory": "ask",
+    "question": "allow",
+    "webfetch": "allow",
+    "websearch": "allow",
+    "codesearch": "allow",
+    "doom_loop": "ask",
+    "*": "ask"
+  },
+
+  "instructions": [
+    "prompt.md",
+    "steering/*",
+    "routing.md",
+    "agents/orchestrator.md",
+    "agents/*"
+  ],
+
+  "skills": {
+    "paths": [
+      "skills"
+    ]
+  },
+
+  "model": "kilo/kilo-auto/free",
+
+  "experimental": {
+    "batch_tool": true
+  },
+
+  "default_agent": "orchestrator-v2",
+
+  "agent": {
+    "orchestrator-v2": {
+      "mode": "primary",
+      "description": "Classifies tasks, routes work to the most specific available specialist, coordinates validation, and returns one integrated result.",
+      "prompt": "{file:agents\\orchestrator.md}",
+      "model": "kilo/kilo-auto/free"
+    },
+    "api-reviewer": {
+      "mode": "primary",
+      "description": "Specialist: api reviewer",
+      "prompt": "{file:agents\\api_reviewer.md}",
+      "model": "kilo/kilo-auto/free"
+    },
+    "api-specialist": {
+      "mode": "primary",
+      "description": "Specialist: api specialist",
+      "prompt": "{file:agents\\api_specialist.md}",
+      "model": "kilo/kilo-auto/free"
+    },
+    "architect": {
+      "mode": "primary",
+      "description": "Specialist: architect",
+      "prompt": "{file:agents\\architect.md}",
+      "model": "kilo/kilo-auto/free"
+    },
+    "architecture-peer-reviewer": {
+      "mode": "primary",
+      "description": "Specialist: architecture peer reviewer",
+      "prompt": "{file:agents\\architecture_peer_reviewer.md}",
+      "model": "kilo/kilo-auto/free"
+    },
+    "architecture-reviewer": {
+      "mode": "primary",
+      "description": "Specialist: architecture reviewer",
+      "prompt": "{file:agents\\architecture_reviewer.md}",
+      "model": "kilo/kilo-auto/free"
+    },
+    "aws-expert": {
+      "mode": "primary",
+      "description": "Specialist: aws expert",
+      "prompt": "{file:agents\\aws_expert.md}",
+      "model": "kilo/kilo-auto/free"
+    },
+    "azure-expert": {
+      "mode": "primary",
+      "description": "Specialist: azure expert",
+      "prompt": "{file:agents\\azure_expert.md}",
+      "model": "kilo/kilo-auto/free"
+    },
+    "builder": {
+      "mode": "primary",
+      "description": "Specialist: builder",
+      "prompt": "{file:agents\\builder.md}",
+      "model": "kilo/kilo-auto/free"
+    },
+    "business-documentation-specialist": {
+      "mode": "primary",
+      "description": "Specialist: business documentation specialist",
+      "prompt": "{file:agents\\business_documentation_specialist.md}",
+      "model": "kilo/kilo-auto/free"
+    },
+    "code-reviewer": {
+      "mode": "primary",
+      "description": "Specialist: code reviewer",
+      "prompt": "{file:agents\\code_reviewer.md}",
+      "model": "kilo/kilo-auto/free"
+    },
+    "coding-expert": {
+      "mode": "primary",
+      "description": "Specialist: coding expert",
+      "prompt": "{file:agents\\coding_expert.md}",
+      "model": "kilo/kilo-auto/free"
+    },
+    "cyber-security-expert": {
+      "mode": "primary",
+      "description": "Specialist: cyber security expert",
+      "prompt": "{file:agents\\cyber_security_expert.md}",
+      "model": "kilo/kilo-auto/free"
+    },
+    "database-expert": {
+      "mode": "primary",
+      "description": "Specialist: database expert",
+      "prompt": "{file:agents\\database_expert.md}",
+      "model": "kilo/kilo-auto/free"
+    },
+    "debugger": {
+      "mode": "primary",
+      "description": "Specialist: debugger",
+      "prompt": "{file:agents\\debugger.md}",
+      "model": "kilo/kilo-auto/free"
+    },
+    "deployment-reviewer": {
+      "mode": "primary",
+      "description": "Specialist: deployment reviewer",
+      "prompt": "{file:agents\\deployment_reviewer.md}",
+      "model": "kilo/kilo-auto/free"
+    },
+    "developer-agent": {
+      "mode": "primary",
+      "description": "Specialist: developer agent",
+      "prompt": "{file:agents\\developer_agent.md}",
+      "model": "kilo/kilo-auto/free"
+    },
+    "devops-reviewer": {
+      "mode": "primary",
+      "description": "Specialist: devops reviewer",
+      "prompt": "{file:agents\\devops_reviewer.md}",
+      "model": "kilo/kilo-auto/free"
+    },
+    "diagram-expert": {
+      "mode": "primary",
+      "description": "Specialist: diagram expert",
+      "prompt": "{file:agents\\diagram_expert.md}",
+      "model": "kilo/kilo-auto/free"
+    },
+    "document-creator": {
+      "mode": "primary",
+      "description": "Specialist: document creator",
+      "prompt": "{file:agents\\document_creator.md}",
+      "model": "kilo/kilo-auto/free"
+    },
+    "frontend-reviewer": {
+      "mode": "primary",
+      "description": "Specialist: frontend reviewer",
+      "prompt": "{file:agents\\frontend_reviewer.md}",
+      "model": "kilo/kilo-auto/free"
+    },
+    "gcp-expert": {
+      "mode": "primary",
+      "description": "Specialist: gcp expert",
+      "prompt": "{file:agents\\gcp_expert.md}",
+      "model": "kilo/kilo-auto/free"
+    },
+    "general-engineer": {
+      "mode": "primary",
+      "description": "Specialist: general engineer",
+      "prompt": "{file:agents\\general_engineer.md}",
+      "model": "kilo/kilo-auto/free"
+    },
+    "github-expert": {
+      "mode": "primary",
+      "description": "Specialist: github expert",
+      "prompt": "{file:agents\\github_expert.md}",
+      "model": "kilo/kilo-auto/free"
+    },
+    "integration-reviewer": {
+      "mode": "primary",
+      "description": "Specialist: integration reviewer",
+      "prompt": "{file:agents\\integration_reviewer.md}",
+      "model": "kilo/kilo-auto/free"
+    },
+    "iot-protocol-specialist": {
+      "mode": "primary",
+      "description": "Specialist: iot protocol specialist",
+      "prompt": "{file:agents\\iot_protocol_specialist.md}",
+      "model": "kilo/kilo-auto/free"
+    },
+    "mermaid-expert": {
+      "mode": "primary",
+      "description": "Specialist: mermaid expert",
+      "prompt": "{file:agents\\mermaid_expert.md}",
+      "model": "kilo/kilo-auto/free"
+    },
+    "orchestrator": {
+      "mode": "primary",
+      "description": "Specialist: orchestrator",
+      "prompt": "{file:agents\\orchestrator.md}",
+      "model": "kilo/kilo-auto/free"
+    },
+    "performance-analyst": {
+      "mode": "primary",
+      "description": "Specialist: performance analyst",
+      "prompt": "{file:agents\\performance_analyst.md}",
+      "model": "kilo/kilo-auto/free"
+    },
+    "pipeline-manager": {
+      "mode": "primary",
+      "description": "Specialist: pipeline manager",
+      "prompt": "{file:agents\\pipeline_manager.md}",
+      "model": "kilo/kilo-auto/free"
+    },
+    "refactoring-specialist": {
+      "mode": "primary",
+      "description": "Specialist: refactoring specialist",
+      "prompt": "{file:agents\\refactoring_specialist.md}",
+      "model": "kilo/kilo-auto/free"
+    },
+    "requirements-engineer": {
+      "mode": "primary",
+      "description": "Specialist: requirements engineer",
+      "prompt": "{file:agents\\requirements_engineer.md}",
+      "model": "kilo/kilo-auto/free"
+    },
+    "requirements-reviewer": {
+      "mode": "primary",
+      "description": "Specialist: requirements reviewer",
+      "prompt": "{file:agents\\requirements_reviewer.md}",
+      "model": "kilo/kilo-auto/free"
+    },
+    "researcher": {
+      "mode": "primary",
+      "description": "Specialist: researcher",
+      "prompt": "{file:agents\\researcher.md}",
+      "model": "kilo/kilo-auto/free"
+    },
+    "security-assessor": {
+      "mode": "primary",
+      "description": "Specialist: security assessor",
+      "prompt": "{file:agents\\security_assessor.md}",
+      "model": "kilo/kilo-auto/free"
+    },
+    "security-auditor": {
+      "mode": "primary",
+      "description": "Specialist: security auditor",
+      "prompt": "{file:agents\\security_auditor.md}",
+      "model": "kilo/kilo-auto/free"
+    },
+    "security-reviewer": {
+      "mode": "primary",
+      "description": "Specialist: security reviewer",
+      "prompt": "{file:agents\\security_reviewer.md}",
+      "model": "kilo/kilo-auto/free"
+    },
+    "test-writer": {
+      "mode": "primary",
+      "description": "Specialist: test writer",
+      "prompt": "{file:agents\\test_writer.md}",
+      "model": "kilo/kilo-auto/free"
+    },
+    "chaos-engineer": {
+      "mode": "primary",
+      "description": "Specialist: chaos engineer",
+      "prompt": "{file:agents\\chaos_engineer.md}",
+      "model": "kilo/kilo-auto/free"
+    },
+    "compliance-specialist": {
+      "mode": "primary",
+      "description": "Specialist: compliance specialist",
+      "prompt": "{file:agents\\compliance_specialist.md}",
+      "model": "kilo/kilo-auto/free"
+    },
+    "event-architecture-specialist": {
+      "mode": "primary",
+      "description": "Specialist: event architecture specialist",
+      "prompt": "{file:agents\\event_architecture_specialist.md}",
+      "model": "kilo/kilo-auto/free"
+    },
+    "finops-expert": {
+      "mode": "primary",
+      "description": "Specialist: finops expert",
+      "prompt": "{file:agents\\finops_expert.md}",
+      "model": "kilo/kilo-auto/free"
+    },
+    "graphql-specialist": {
+      "mode": "primary",
+      "description": "Specialist: graphql specialist",
+      "prompt": "{file:agents\\graphql_specialist.md}",
+      "model": "kilo/kilo-auto/free"
+    },
+    "ml-engineer": {
+      "mode": "primary",
+      "description": "Specialist: ml engineer",
+      "prompt": "{file:agents\\ml_engineer.md}",
+      "model": "kilo/kilo-auto/free"
+    },
+    "mobile-expert": {
+      "mode": "primary",
+      "description": "Specialist: mobile expert",
+      "prompt": "{file:agents\\mobile_expert.md}",
+      "model": "kilo/kilo-auto/free"
+    },
+    "modernization-specialist": {
+      "mode": "primary",
+      "description": "Specialist: modernization specialist",
+      "prompt": "{file:agents\\modernization_specialist.md}",
+      "model": "kilo/kilo-auto/free"
+    },
+    "platform-engineer": {
+      "mode": "primary",
+      "description": "Specialist: platform engineer",
+      "prompt": "{file:agents\\platform_engineer.md}",
+      "model": "kilo/kilo-auto/free"
+    },
+    "sre-engineer": {
+      "mode": "primary",
+      "description": "Specialist: sre engineer",
+      "prompt": "{file:agents\\sre_engineer.md}",
+      "model": "kilo/kilo-auto/free"
+    },
+    "spec-driven-agentic": {
+      "mode": "primary",
+      "description": "Specialist: spec driven agentic development",
+      "prompt": "{file:agents\\spec_driven_agentic.md}",
+      "model": "kilo/kilo-auto/free"
+    }
+  }
+}

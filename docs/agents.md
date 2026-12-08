@@ -74,6 +74,21 @@ Start with `general_engineer.md` for any task. It handles everything from archit
 - **Availability** — How often is the system up and running?
 - **Disaster Recovery** — How fast can you recover from a major failure?
 
+#### `architecture_peer_reviewer.md` — Architecture Validator
+**What it does:** Validates architecture decisions, challenges weak choices, and ensures requirements are fully covered by design.
+
+**When to use:** After an architecture is proposed, to validate it before implementation.
+
+**Input:** System architecture, data flows, ADRs, research findings, functional/non-functional requirements.
+
+**Output:** Architecture integration validation report with quality score and updated documents.
+
+**Key concepts:**
+- Requirements coverage validation
+- Component integration verification
+- Service limits and quota checking
+- Decision quality assessment (evidence-tiered)
+
 #### `api_specialist.md` — API Designer
 **What it does:** Reviews your API endpoints and specifications to make sure they follow REST standards, are consistent, and are easy to use.
 
@@ -89,6 +104,15 @@ Start with `general_engineer.md` for any task. It handles everything from archit
 - **Status codes** — 200 (success), 404 (not found), 500 (server error)
 - **Pagination** — How to return large lists in chunks
 
+#### `api_reviewer.md` — API Validator
+**What it does:** Validates API specifications for completeness, consistency, and governance compliance.
+
+**When to use:** When you need to validate OpenAPI specs, check REST adherence, or enforce API governance.
+
+**Input:** API endpoints, OpenAPI YAML/JSON files, or API implementation code.
+
+**Output:** API design assessment with consistency score, pagination/boundary findings, SDK contract findings, and prioritized recommendations.
+
 #### `database_expert.md` — Database Designer
 **What it does:** Designs efficient database schemas, optimizes slow queries, and plans how to update databases without downtime.
 
@@ -103,6 +127,106 @@ Start with `general_engineer.md` for any task. It handles everything from archit
 - **Indexing** — Making searches faster
 - **N+1 problem** — A common performance issue where too many small queries are run
 - **Migrations** — Safely changing database structure over time
+
+#### `graphql_specialist.md` — GraphQL Architect
+**What it does:** Designs, reviews, and optimizes GraphQL schemas, federation architectures, subscriptions, and performance.
+
+**When to use:** When building GraphQL APIs, setting up federation, or optimizing resolver performance.
+
+**Input:** Existing GraphQL schema (SDL), federation config, resolver implementations, performance benchmarks.
+
+**Output:** GraphQL API assessment with schema design review, federation analysis, N+1 detection, security findings, and recommendations.
+
+**Key concepts it knows about:**
+- **Schema Design** — Types, interfaces, unions, enums, directives
+- **Federation** — Subgraph boundaries, entity keys, composition
+- **Resolvers** — DataLoader batching, N+1 prevention
+- **Security** — Query depth/complexity limiting, introspection control
+- **Testing** — Schema validation, contract testing
+
+#### `event_architecture_specialist.md` — Event-Driven Architect
+**What it does:** Designs event-driven systems, event streaming (Kafka, Pulsar, NATS), CQRS, event sourcing, and saga patterns.
+
+**When to use:** When building event-driven architectures, designing event schemas, or implementing saga-based workflows.
+
+**Input:** Domain model, bounded contexts, event schemas, streaming infrastructure, consistency requirements.
+
+**Output:** Event-driven system assessment with event design review, streaming config, saga workflow analysis, consistency model evaluation.
+
+**Key concepts it knows about:**
+- **Event Modeling** — Domain events, commands, naming conventions
+- **Event Sourcing** — Event store, projections, replayability
+- **CQRS** — Read/write model separation
+- **Saga Patterns** — Choreography vs orchestration, compensation
+- **Streaming** — Topics, partitions, retention, consumer groups
+
+#### `integration_reviewer.md` — System Connector
+**What it does:** Reviews how different systems communicate with each other, checks for data consistency, and evaluates middleware setups.
+
+**When to use:** When connecting multiple services, reviewing APIs between systems, or debugging data flow issues.
+
+**Input:** Architecture diagrams, event schemas, integration code, or middleware configurations.
+
+**Output:** Integration maturity assessment, coupling analysis, message/event issues, and observability recommendations.
+
+**Key concepts it checks:**
+- **Coupling** — How tightly connected are your systems?
+- **Event-driven architecture** — Systems communicating via events
+- **Idempotency** — Handling duplicate messages safely
+- **Distributed tracing** — Tracking requests across multiple services
+
+#### `iot_protocol_specialist.md` — IoT Expert
+**What it does:** Reviews IoT architectures, protocol implementations (MQTT, OPCUA, Modbus), and edge computing setups.
+
+**When to use:** When building IoT systems, connecting devices, or implementing edge computing solutions.
+
+**Input:** IoT architecture, protocol definitions, device integration code, or MQTT/OPCUA/Modbus configurations.
+
+**Output:** Protocol analysis, device integration assessment, edge processing recommendations, and reliability improvements.
+
+**Key concepts it knows about:**
+- **MQTT** — Lightweight messaging for IoT devices
+- **OPC UA** — Industrial automation protocol
+- **Modbus** — Serial communication protocol for industrial devices
+- **Edge computing** — Processing data close to where it's generated
+
+#### `researcher.md` — Technology Researcher
+**What it does:** Performs comprehensive research on reference architectures and technologies for your use case.
+
+**When to use:** At project start, when evaluating technology choices, or when you need proven patterns for a new domain.
+
+**Input:** Functional requirements, non-functional requirements, customer context.
+
+**Output:** Domain research files, reference architectures, service comparisons, and clarification questions for architecture gaps.
+
+**Key concepts:**
+- Reference architecture search
+- Managed services first, then custom
+- Neutral options with trade-offs
+- Traceability to requirements
+
+#### `requirements_engineer.md` — Requirements Analyst
+**What it does:** Transforms project inputs into complete, traceable requirements packages with functional/non-functional requirements, RTM, and user stories.
+
+**When to use:** Early in project lifecycle to establish requirements baseline before architecture.
+
+**Input:** Project context, business requirements, user stories, technical knowledge, organization/customer context.
+
+**Output:** Requirements package with traceability matrix, user stories (Given/When/Then), clarification questions.
+
+**Key concepts:**
+- Strict source rule — only explicit requirements
+- Behavioral vs constraint classification
+- Priority categorization (Must/Should/Nice-to-have)
+
+#### `requirements_reviewer.md` — Requirements Quality Reviewer
+**What it does:** Validates requirements quality across 5 dimensions (completeness, clarity, traceability, user stories, consistency) and fixes issues directly.
+
+**When to use:** After requirements generation, before architecture phase.
+
+**Input:** Functional/non-functional requirements, RTM, user stories, customer context.
+
+**Output:** Updated requirements documents with issues resolved, quality score (0-100).
 
 ---
 
@@ -122,6 +246,24 @@ Start with `general_engineer.md` for any task. It handles everything from archit
 - **Error handling** — Gracefully managing failures
 - **Security best practices** — Preventing common vulnerabilities
 - **Testing strategy** — How to verify the code works
+
+#### `builder.md` — Code Generator
+**What it does:** Generates production-ready code implementations matching exact project patterns and conventions.
+
+**When to use:** For scaffolded implementations, feature development, or any code generation task.
+
+**Input:** Task description, existing code examples, project structure, tech stack, naming conventions.
+
+**Output:** Implementation with quality assessment, design decisions, testing strategy, and integration notes.
+
+#### `coding_expert.md` — Multi-Language Developer
+**What it does:** Reviews, designs, implements, or optimizes code across any language/framework (frontend, backend, databases, infrastructure).
+
+**When to use:** For cross-cutting implementation tasks, code review, or optimization across any tech stack.
+
+**Input:** Task description, existing code, project structure, technology stack.
+
+**Output:** Code assessment with strengths, issues, and prioritized recommendations.
 
 #### `debugger.md` — Bug Hunter
 **What it does:** Finds the root cause of bugs through systematic investigation and provides minimal, targeted fixes.
@@ -152,6 +294,67 @@ Start with `general_engineer.md` for any task. It handles everything from archit
 - **Safe refactoring patterns** — Extract method, rename, move method, etc.
 - **Incremental change** — Small, reversible steps
 - **Technical debt** — Prioritized improvement roadmap
+
+#### `mobile_expert.md` — Mobile Engineer
+**What it does:** Reviews, designs, implements, or optimizes mobile applications across iOS, Android, and cross-platform frameworks.
+
+**When to use:** When building mobile apps, reviewing mobile architecture, or optimizing mobile performance.
+
+**Input:** Target platforms, existing codebase, performance requirements, store deployment requirements, device/OS support matrix.
+
+**Output:** Mobile architecture assessment with platform strengths, cross-platform issues, performance findings, store readiness, and recommendations.
+
+**Key concepts it knows about:**
+- **iOS** — Swift/SwiftUI, Core Data, TestFlight, HealthKit/ARKit
+- **Android** — Kotlin/Jetpack Compose, Room, Play Console, CameraX/ML Kit
+- **Cross-platform** — React Native, Flutter, MAUI trade-offs
+- **Performance** — Startup time, rendering, memory, battery, bundle size
+
+#### `ml_engineer.md` — ML Engineer
+**What it does:** Designs, implements, or optimizes ML systems, training pipelines, model serving, and MLOps infrastructure.
+
+**When to use:** When building ML models, training pipelines, model serving, or MLOps infrastructure.
+
+**Input:** ML use case, model requirements, training data characteristics, current pipeline, performance targets, compliance needs.
+
+**Output:** ML system assessment with pipeline strengths, model quality metrics, serving issues, MLOps gaps, and recommendations.
+
+**Key concepts it knows about:**
+- **Model Development** — PyTorch, TensorFlow, JAX
+- **Training Pipelines** — Kubeflow, Airflow, MLflow
+- **Model Serving** — TorchServe, Triton, TF Serving
+- **MLOps** — Versioning, CI/CD for ML, monitoring, drift detection
+- **LLM** — Fine-tuning, RAG, prompt engineering
+
+#### `modernization_specialist.md` — Legacy Modernizer
+**What it does:** Assesses, plans, and executes legacy system modernization using incremental patterns (strangler fig, DDD, database migration).
+
+**When to use:** When modernizing legacy monoliths, decomposing systems, or planning incremental rewrites.
+
+**Input:** Current architecture, business domain, technical debt hotspots, migration constraints, team structure.
+
+**Output:** Modernization assessment with decomposition strategy, migration patterns, risk mitigation, team topology recommendations.
+
+**Key concepts it knows about:**
+- **Strangler Fig** — Incremental extraction via facade
+- **DDD** — Bounded contexts, context mapping
+- **Database Migration** — Dual write, CDC, expand/contract
+- **Team Topologies** — Stream-aligned, platform, enabling teams
+
+#### `platform_engineer.md` — Platform Engineer
+**What it does:** Designs, builds, or improves internal developer platforms, self-service infrastructure, golden paths, and developer experience.
+
+**When to use:** When building IDPs, creating golden paths, improving developer productivity, or measuring DORA metrics.
+
+**Input:** Current platform capabilities, developer pain points, team structure, existing tooling, business goals.
+
+**Output:** Platform maturity assessment with self-service coverage, golden paths, developer experience metrics, DORA metrics, recommendations.
+
+**Key concepts it knows about:**
+- **IDP** — Backstage, Port, Cortex
+- **Golden Paths** — Paved roads, templates, standardization
+- **Self-Service** — Infra, deploy, debug, secrets
+- **DORA Metrics** — Lead time, deploy frequency, MTTR, change failure rate
 
 ---
 
@@ -187,6 +390,24 @@ Start with `general_engineer.md` for any task. It handles everything from archit
 - **Input validation** — Preventing malicious data from causing harm
 - **Encryption** — Protecting data in transit and at rest
 
+#### `security_reviewer.md` — Security Reviewer
+**What it does:** Reviews existing code/design for security gaps including threat modeling, vulnerability assessment, and compliance.
+
+**When to use:** For security review of existing implementations, threat modeling, or compliance checks.
+
+**Input:** Architecture, code, APIs, or deployment configuration.
+
+**Output:** Security posture, threat landscape, critical vulnerabilities, security gaps, compliance findings, permission/authorization findings, testing strategy.
+
+#### `security_assessor.md` — Threat Modeler
+**What it does:** Generates comprehensive threat models, maps security controls to threats, and integrates security findings into specifications.
+
+**When to use:** Early in design phase for threat modeling, or when security requirements must be integrated into architecture.
+
+**Input:** Architecture design, ADRs, functional/non-functional requirements, customer context.
+
+**Output:** Threat analysis, security controls (preventive/detective/corrective), testing framework, implementation guidance.
+
 #### `cyber_security_expert.md` — Offensive Security Specialist
 **What it does:** Performs penetration testing, threat hunting, incident response, and proactive security hardening. Thinks like an attacker to defend systems.
 
@@ -220,6 +441,24 @@ Start with `general_engineer.md` for any task. It handles everything from archit
 - **Infrastructure as Code** — Managing infrastructure through code (Terraform, CloudFormation)
 - **Observability** — Logging, metrics, and tracing
 
+#### `deployment_reviewer.md` — Deployment Specialist
+**What it does:** Reviews deployment configurations, infrastructure, CI/CD pipelines, and operational readiness.
+
+**When to use:** When reviewing deployment strategy, artifact validation, rollback procedures, or pre-deployment checklists.
+
+**Input:** Dockerfiles, deployment configs, CI/CD pipelines, infrastructure code, artifact manifests.
+
+**Output:** Infrastructure maturity assessment with operational gaps, deployment issues, monitoring blind spots, artifact validation findings.
+
+#### `pipeline_manager.md` — CI/CD Governance
+**What it does:** Enforces branch protection, test coverage, and deployment readiness before changes reach main branch.
+
+**When to use:** As a preventive control in development workflow for merge gates and release readiness.
+
+**Input:** Branch status, PR details, changed files, CI configuration, deployment artifacts.
+
+**Output:** Pipeline readiness assessment with merge readiness, blocking issues, test coverage checks, workflow checks, artifact validation, rollback readiness.
+
 #### `performance_analyst.md` — Speed Optimizer
 **What it does:** Analyzes how fast your system runs, finds bottlenecks, and suggests optimizations.
 
@@ -250,35 +489,84 @@ Start with `general_engineer.md` for any task. It handles everything from archit
 - **Bundle size** — How much code does the browser download?
 - **Browser compatibility** — Does it work in Chrome, Firefox, Safari?
 
-#### `integration_reviewer.md` — System Connector
-**What it does:** Reviews how different systems communicate with each other, checks for data consistency, and evaluates middleware setups.
+#### `chaos_engineer.md` — Chaos Engineer
+**What it does:** Designs, executes, and automates chaos experiments to validate system resilience.
 
-**When to use:** When connecting multiple services, reviewing APIs between systems, or debugging data flow issues.
+**When to use:** When validating system reliability, designing fault injection experiments, or building chaos engineering practice.
 
-**Input:** Architecture diagrams, event schemas, integration code, or middleware configurations.
+**Input:** System architecture, known failure modes, observability setup, SLO/SLI definitions, team structure, risk tolerance.
 
-**Output:** Integration maturity assessment, coupling analysis, message/event issues, and observability recommendations.
-
-**Key concepts it checks:**
-- **Coupling** — How tightly connected are your systems?
-- **Event-driven architecture** — Systems communicating via events
-- **Idempotency** — Handling duplicate messages safely
-- **Distributed tracing** — Tracking requests across multiple services
-
-#### `iot_protocol_specialist.md` — IoT Expert
-**What it does:** Reviews IoT architectures, protocol implementations (MQTT, OPCUA, Modbus), and edge computing setups.
-
-**When to use:** When building IoT systems, connecting devices, or implementing edge computing solutions.
-
-**Input:** IoT architecture, protocol definitions, device integration code, or MQTT/OPCUA/Modbus configurations.
-
-**Output:** Protocol analysis, device integration assessment, edge processing recommendations, and reliability improvements.
+**Output:** Chaos engineering maturity assessment with experiment coverage, safety mechanisms, findings, automation status, recommendations.
 
 **Key concepts it knows about:**
-- **MQTT** — Lightweight messaging for IoT devices
-- **OPC UA** — Industrial automation protocol
-- **Modbus** — Serial communication protocol for industrial devices
-- **Edge computing** — Processing data close to where it's generated
+- **Experiment Design** — Hypothesis, steady state, blast radius
+- **Fault Injection** — Network, CPU, memory, disk, clock
+- **Tools** — Litmus, Chaos Mesh, Gremlin, AWS FIS
+- **Safety** — Automated abort, rollback, monitoring
+- **Game Days** — Coordinated chaos experiments
+
+#### `test_writer.md` — Test Generator
+**What it does:** Creates comprehensive test plans and test cases covering functional, security, performance, and edge cases.
+
+**When to use:** After implementing a feature, when improving test coverage, or before a release.
+
+**Input:** Requirements, API specs, feature details, or source code.
+
+**Output:** Structured test cases, edge cases, negative scenarios, load test scenarios, and automation suggestions.
+
+**Key concepts it covers:**
+- **Unit tests** — Testing individual functions/methods
+- **Integration tests** — Testing how components work together
+- **E2E tests** — Testing complete user workflows
+- **Edge cases** — Testing unusual or extreme inputs
+- **Negative testing** — Testing what happens when things go wrong
+
+#### `finops_expert.md` — Cloud Cost Optimizer
+**What it does:** Analyzes, optimizes, and implements cloud cost management strategies across AWS, Azure, GCP.
+
+**When to use:** When optimizing cloud spend, rightsizing resources, planning commitments, or building FinOps culture.
+
+**Input:** Cloud provider(s), account structure, spend breakdown, utilization metrics, commitments, tagging strategy, team mapping.
+
+**Output:** Cloud cost posture with savings identified, rightsizing opportunities, commitment coverage, governance metrics, recommendations.
+
+**Key concepts it knows about:**
+- **Rightsizing** — Compute, storage, database optimization
+- **Commitments** — RI, Savings Plans, CUD planning
+- **Spot/Preemptible** — Fault-tolerant workload migration
+- **Kubernetes** — VPA, HPA, cluster autoscaler optimization
+- **Governance** — Tagging, allocation, budgets, showback/chargeback
+
+#### `sre_engineer.md` — Site Reliability Engineer
+**What it does:** Designs observability, SLI/SLO/SLA, incident response, chaos engineering, capacity planning, and reliability patterns.
+
+**When to use:** When improving system reliability, defining SLOs, building observability, or establishing incident response.
+
+**Input:** Observability stack, SLO definitions, incident history, infrastructure topology, on-call structure.
+
+**Output:** Reliability posture assessment with observability coverage, error budget burn rates, incident readiness, chaos experiments, recommendations.
+
+**Key concepts it knows about:**
+- **Observability** — Metrics, logs, traces (Prometheus, Grafana, OpenTelemetry)
+- **SLO/SLI** — Error budgets, burn rates, paging policies
+- **Incident Response** — Runbooks, escalation, postmortems
+- **Chaos Engineering** — Experiments, blast radius, safety
+- **Capacity Planning** — Autoscaling, resource limits
+
+#### `compliance_specialist.md` — Compliance & Regulatory Specialist
+**What it does:** Assesses, implements, or maintains compliance controls and audit readiness for regulatory frameworks.
+
+**When to use:** When preparing for audits, implementing compliance controls, or managing vendor risk.
+
+**Input:** Target frameworks, current control status, evidence collection, audit history, vendor inventory, data classification.
+
+**Output:** Compliance posture with framework coverage, evidence readiness, audit status, vendor risk, prioritized recommendations.
+
+**Key concepts it knows about:**
+- **Frameworks** — SOC 2, ISO 27001, HIPAA, GDPR, PCI-DSS, FedRAMP
+- **Controls** — Implementation, evidence, automation
+- **Evidence** — Automated vs manual collection
+- **Vendor Risk** — Sub-processor assessments, SOC 2 reviews
 
 ---
 
@@ -335,6 +623,64 @@ Start with `general_engineer.md` for any task. It handles everything from archit
 - **Sales Enablement** — Battle cards, demo scripts, objection handling
 - **Executive Communication** — Board-ready summaries and investor materials
 - **Proposal Writing** — RFP responses, SOWs, project charters
+
+---
+
+### Visualization
+
+#### `diagram_expert.md` — Architecture Diagram Specialist
+**What it does:** Creates, reviews, or improves technical diagrams and visual documentation.
+
+**When to use:** When you need architecture diagrams, flowcharts, sequence diagrams, or infrastructure visualizations.
+
+**Input:** Architecture docs, design documents, system specs, existing diagrams, target format/tooling.
+
+**Output:** Diagram assessment with strengths, issues, standards compliance, and recommendations.
+
+**Key concepts it knows about:**
+- **Standards** — C4, UML, ArchiMate, cloud provider icon sets
+- **Tools** — draw.io, Mermaid, PlantUML, SVG/PNG exports
+- **Clarity** — Consistent notation, labeling, information density
+
+#### `mermaid_expert.md` — Mermaid Diagram Specialist
+**What it does:** Creates, reviews, and optimizes Mermaid diagrams for technical documentation.
+
+**When to use:** When you need Mermaid flowcharts, sequence diagrams, class diagrams, state diagrams, ER diagrams, or Gantt charts.
+
+**Input:** Mermaid diagram source, target renderer, documentation context, required diagram types.
+
+**Output:** Diagram assessment with syntax issues, layout/readability, labeling, standards compliance, recommendations.
+
+---
+
+### Cloud Specialists
+
+#### `aws_expert.md` — AWS Solutions Architect
+**What it does:** Reviews, designs, or optimizes AWS architectures, infrastructure, and workloads.
+
+**When to use:** When building on AWS, reviewing AWS architecture, or optimizing AWS costs/reliability.
+
+**Input:** AWS architectures, infrastructure, deployment configs, performance/cost data.
+
+**Output:** AWS architecture assessment with service selection, security, reliability, cost optimization, recommendations.
+
+#### `azure_expert.md` — Azure Solutions Architect
+**What it does:** Reviews, designs, or optimizes Azure architectures, infrastructure, and workloads.
+
+**When to use:** When building on Azure, reviewing Azure architecture, or optimizing Azure costs/reliability.
+
+**Input:** Azure architectures, infrastructure, deployment configs, performance/cost data.
+
+**Output:** Azure architecture assessment with service selection, security, reliability, cost optimization, recommendations.
+
+#### `gcp_expert.md` — GCP Solutions Architect
+**What it does:** Reviews, designs, or optimizes GCP architectures, infrastructure, and workloads.
+
+**When to use:** When building on GCP, reviewing GCP architecture, or optimizing GCP costs/reliability.
+
+**Input:** GCP architectures, infrastructure, deployment configs, performance/cost data.
+
+**Output:** GCP architecture assessment with service selection, security, reliability, cost optimization, recommendations.
 
 ---
 
@@ -397,6 +743,45 @@ Start with `general_engineer.md` for any task. It handles everything from archit
 6. Provide modernization roadmap
 
 **Result:** Cleaner, more maintainable code with full test coverage.
+
+### Example 5: Mobile App Development
+
+**Your task:** "Build a cross-platform mobile app for iOS and Android."
+
+**Orchestrator flow:**
+1. `mobile_expert` — Designs mobile architecture (MVVM/MVI/Clean)
+2. `platform_engineer` — Sets up mobile CI/CD and golden paths
+3. `frontend_reviewer` — Reviews UI/UX and accessibility
+4. `test_writer` — Creates unit, UI, and integration tests
+5. `cyber_security_expert` — Validates mobile security (biometrics, keychain)
+
+**Result:** Production-ready mobile app with store compliance.
+
+### Example 6: ML Pipeline Implementation
+
+**Your task:** "Build an ML training pipeline with model serving."
+
+**Orchestrator flow:**
+1. `ml_engineer` — Designs training pipeline and model serving
+2. `platform_engineer` — Sets up MLOps infrastructure
+3. `sre_engineer` — Defines SLOs and observability for models
+4. `devops_reviewer` — Reviews CI/CD for ML workflows
+5. `security_auditor` — Validates data privacy and model security
+
+**Result:** Complete ML system with training, serving, monitoring, and drift detection.
+
+### Example 7: Event-Driven System Design
+
+**Your task:** "Design an event-driven order processing system with sagas."
+
+**Orchestrator flow:**
+1. `event_architecture_specialist` — Designs events, schemas, sagas
+2. `integration_reviewer` — Validates cross-system flows
+3. `chaos_engineer` — Designs resilience experiments
+4. `sre_engineer` — Defines observability for event flows
+5. `document_creator` — Documents event contracts and runbooks
+
+**Result:** Complete event-driven system with saga orchestration and resilience validation.
 
 ---
 
