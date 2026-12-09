@@ -1,6 +1,6 @@
 # GitHub Copilot Instructions — AI Developer Agents Repository
 
-This repository contains **48 specialist AI agents**, **9 steering rule files**, **55 reusable skills**, and routing/orchestration logic.
+This repository contains **48 specialist AI agents**, **9 steering rule files**, **56 reusable skills**, and routing/orchestration logic.
 
 ## Repository Structure
 
@@ -15,7 +15,7 @@ ai-developer-agents/
 │   ├── orchestrator.md            ← Orchestrator behavior
 │   ├── spec_driven_agentic.md     ← Spec-driven agentic development
 │   ├── aws_expert.md, architect.md, ...
-├── skills/                        ← 55 reusable skills
+├── skills/                        ← 56 reusable skills
 │   ├── spec-driven-agentic/SKILL.md
 │   ├── agent-browser/SKILL.md
 │   ├── frontend-design/SKILL.md

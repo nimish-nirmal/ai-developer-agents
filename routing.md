@@ -10,6 +10,11 @@ Do not select multiple agents that perform substantially the same role.
 Explore is a repository navigation tool, not a task owner.
 Repository inspection does not replace specialist selection.
 
+Graphify (`graphify` skill) is the preferred structural navigation tool —
+knowledge-graph queries for dependencies, call chains, and blast radius.
+Explore is reserved for semantic synthesis (intent, patterns, conventions).
+See Explore Policy below.
+
 ## Routing Priority
 
 1. Explicitly requested agent
@@ -167,9 +172,20 @@ Do not use General Engineer because routing is uncertain.
 
 ## Explore Policy
 
+Graphify-first rule: before invoking Explore, check for `graphify-out/graph.json`
+in the workspace root.
+- Fresh graph present → answer structural questions with the `graphify` skill
+  (`query` / `path` / `explain`) instead of Explore.
+- No graph, or graph stale → build/refresh it (`/graphify .` / `--update`) only
+  when exploration is substantial (multi-subsystem, dependency tracing, impact
+  analysis); for small targeted lookups, use targeted reads directly.
+- Graphify unavailable → fall back to targeted reads / Explore as below.
+- Explore is for semantic synthesis (intent, conventions, architecture narrative).
+  Graphify provides structure; it does not replace reading the relevant code.
+
 Explore may inspect the repository only when:
 - the user explicitly requests repository exploration;
-- required files cannot be located using targeted reads; or
+- required files cannot be located using targeted reads or a fresh graphify graph; or
 - no repository summary, README, AGENTS.md, project manifest, or explicit path provides sufficient context.
 
 Do not invoke Explore:
@@ -177,13 +193,15 @@ Do not invoke Explore:
 - before selecting the primary specialist;
 - when the user supplied the target file;
 - when README, AGENTS.md, project summaries, or manifests identify the relevant files;
+- when a fresh graphify graph answers the structural question;
 - for general questions that do not require repository access.
 
 When exploration is required:
 1. Select the primary specialist first.
-2. Use Explore only to locate the minimum required files.
-3. Return control to the selected specialist.
-4. Do not let Explore produce the final deliverable.
+2. Graphify pass first for structure (dependencies, callers, blast radius).
+3. Use Explore only for semantic synthesis on the files the graph identifies.
+4. Return control to the selected specialist.
+5. Do not let Explore produce the final deliverable.
 
 ## Temporary Diagnostics
 
@@ -192,4 +210,4 @@ Until routing is verified, append:
 Routing:
 - Primary: <agent>
 - Supporting: <agents or none>
-- Explore: <yes/no and reason>
+- Explore: <yes/no, reason, and graphify-first if structural>

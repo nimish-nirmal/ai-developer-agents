@@ -6,7 +6,7 @@ We take security seriously. If you discover a security vulnerability in any agen
 
 **Do not** open a public issue for security vulnerabilities.
 
-Instead, please email us at **security@example.com** with:
+Instead, please email us at **nimishnirmallab@gmail.com** with:
 - A description of the vulnerability
 - Steps to reproduce (if applicable)
 - Potential impact
@@ -86,6 +86,6 @@ Use these agents to review your own agent/skill contributions before submitting.
 
 ## Contact
 
-Security team: **security@example.com**  
+Security team: **nimishnirmallab@gmail.com**  
 GPG key: Available on request  
 Response SLA: 48h acknowledgment, 7-day detailed response

@@ -1,6 +1,6 @@
 # Skills
 
-This directory contains **55 reusable skills** for AI-assisted development. Each skill is a self-contained directory with a SKILL.md file that defines when and how to use it.
+This directory contains **56 reusable skills** for AI-assisted development. Each skill is a self-contained directory with a SKILL.md file that defines when and how to use it.
 
 ## Skill Categories
 
@@ -58,13 +58,14 @@ One skill per specialist agent. Each skill loads the corresponding agent definit
 | sre-engineer | sre_engineer | SRE, observability, SLI/SLO, incident response |
 | test-generation | test_writer | Test cases, automation |
 
-### Utility Skills (7)
+### Utility Skills (8)
 
 | Skill | Purpose |
 |-------|---------|
 | agent-browser | Browser automation (navigate, fill forms, click, screenshot) |
 | cross-review | Code review with a specified model |
 | frontend-design | Production-grade HTML mockups/UI design |
+| graphify | Knowledge-graph codebase exploration (query instead of grepping) |
 | init | Repo initialization, AGENTS.md generation |
 | plan | Task breakdown & implementation planning |
 | research | Fast codebase exploration |
