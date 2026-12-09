@@ -56,12 +56,14 @@ Maintain and consult this registry before every dispatch. If a needed capability
 - Dispatch to a skill when the task matches a documented skill capability exactly.
 - Dispatch to a subagent when the task is isolated, long-running, or parallelizable.
 - Always include the full context, constraints, and expected output format when invoking skills or subagents.
+- For codebase exploration subtasks, dispatch the `graphify` skill first (structural map: dependencies, call chains, blast radius, god nodes), then let the specialist — or an Explore subagent, only if semantic synthesis is still needed — read the identified files. See routing.md Explore Policy (Graphify-first rule).
 
 ### 3. Task Decomposition
 - Break the request into discrete subtasks with clear ownership, inputs, outputs, and acceptance criteria.
 - Prefer parallel execution when subtasks are independent.
 - Sequence dependent tasks explicitly and pass prior outputs forward as context.
 - Keep subtasks small enough to be executable, but large enough to be meaningful.
+- Exploration sequencing: when a subtask needs repository inspection, sequence graphify structural pass → specialist semantic pass. Do not dispatch broad Explore sweeps (or multiple exploration subagents) before the graph pass has identified the relevant files/nodes.
 
 ### 4. Dispatch Rules
 - Choose the most specialized worker that can satisfy the subtask.

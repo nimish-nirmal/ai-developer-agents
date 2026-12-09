@@ -26,6 +26,28 @@ This guide explains each agent in plain language, what it does, when to use it, 
 ### Pro Tip for Beginners
 Start with `general_engineer.md` for any task. It handles everything from architecture to deployment in one agent. Use the Orchestrator and specialized agents when you need deeper expertise or team-style coordination.
 
+### Agents and AI Models
+
+Each agent in this repository is a **model-agnostic prompt definition** — the `.md` file specifies the agent's role, behavior, and output format, but does not prescribe which AI model executes it.
+
+**Model selection is a capability of your AI coding tool**, not the agent definition. Depending on your tool, you may be able to assign different models to different agents:
+
+| AI Coding Tool | Per-Agent Model Support | How to Configure |
+|----------------|------------------------|------------------|
+| GitHub Copilot | ✅ Native | `.github/agents/*.agent.md` frontmatter `model:` |
+| Claude Code | ✅ Native | `.claude/agents/*.md` frontmatter `model:` |
+| Kiro | ✅ Native | `.kiro/agents/*.md` frontmatter `model:` |
+| Kilo | ✅ Native | `kilo.jsonc` → `agent.<name>.model` |
+| Cursor | ⚠️ Not verified | Manual model selector |
+| Windsurf | ⚠️ Limited | Manual model selector in Cascade |
+| Cline | ⚠️ Workflow-based | Separate CLI configs per workflow |
+
+**Example**: You might configure the Orchestrator and Architecture Reviewer to use a stronger reasoning model (e.g., Claude Opus), while the Test Writer and Documentation Agent use a faster model (e.g., Gemini Flash or Claude Haiku).
+
+**This is entirely optional** — all agents work with your tool's default model. Configure per-agent models only when your tool supports it and you have a specific need.
+
+See [README.md](../README.md#per-agent-ai-model-selection) for detailed configuration examples and [docs/usage.md](../usage.md#configuring-per-agent-ai-models) for step-by-step setup per tool.
+
 ---
 
 ## Agent Catalog

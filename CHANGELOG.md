@@ -5,6 +5,30 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] - 2026-12-09
+
+### Added
+- **48th agent: `spec_driven_agentic`** — Spec-driven development for agentic systems (agent/skill specification design, multi-agent protocols, test contracts), with `steering/spec-driven-development.md` governance and `docs/agent-spec-template.md`
+- **Graphify skill** (`skills/graphify/SKILL.md`) — Knowledge-graph codebase exploration available to all agents; skills count now **56** (48 agent-based + 8 utility)
+- **Graphify-first exploration** — `routing.md` Explore Policy rewritten (graphify structural queries first, Explore agent reserved for semantic synthesis) and `agents/orchestrator.md` updated (graphify dispatch in Skills & Subagents; exploration sequencing in Task Decomposition)
+- **Example workflows** in `examples/workflows/` (6): auth microservice, multi-tool SaaS, debugging, modernization, investor materials, IoT edge gateway
+- **Per-tool config examples** (`examples/config-examples.md`, including per-agent model selection) and **reference links** (`docs/references.md`)
+- **`comparisons/` folder** — internal, common-template comparisons vs AWS AI-DLC (`awslabs/aidlc-workflows`), BMAD Method, Ponytail (`DietrichGebert/ponytail`), and `mattpocock/skills`; each with TL;DR and Note on intent
+- **Git templates refreshed** (`gitignore-files/`): branch name, commit message, and PR details updated for v1.1.0
+
+### Changed
+- **`prompt.md` rewritten (v2.0)** as an actionable auto-configuration prompt: paste into any AI tool's chat to create tool-specific configs (agents, skills, steering, routing) and embed the agent startup protocol
+- **README.md optimized**: examples/config/references moved to linked files; colorized Architecture Overview (LR mermaid, subgraph descriptions, Domain Groups table); Quickstart Steps 5–6 document the `prompt.md` self-configuration flow and generating tool config from `PRD.md`, `Architecture.md`, `Plan.md`, `Flowdiagram.md`
+- **Tool order standardized** across all docs: GitHub Copilot → Cursor → Windsurf → Claude Code → Kiro → Kilo → Cline (Kilo no longer prioritized; removed from skills/MCP highlights)
+- **Skills count** updated repo-wide: 54 → 56
+- **SECURITY.md** contact email updated to nimishnirmallab@gmail.com
+- **docs/agents.md, docs/usage.md, CODE_OF_CONDUCT.md** updated to current counts and wording
+
+### Fixed
+- Tool-order inconsistencies and a duplicated "Windsurf" entry in README.md / PROMPT.md
+- Validation now passes for all **48 agents** (47 legacy count in 1.0.0 notes superseded)
+- Typo fix in `comparisons/ai-developer-agents-vs-mattpocock-skills.md`
+
 ## [1.0.0] - 2026-12-07
 
 ### Added
